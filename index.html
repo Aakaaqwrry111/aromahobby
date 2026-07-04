@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAKARSHAN // MAXIMUM OVERDRIVE</title>
+    <style>
+        /* MAXIMUM CHAOS VARIABLES */
+        :root {
+            --hot-pink: #ff007f;
+            --cyan: #00ffff;
+            --yellow: #ffff00;
+            --lime: #39ff14;
+            --purple: #9d00ff;
+            --font-meme: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+            --font-impact: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        /* Animated Rainbow Gradient Background */
+        body {
+            background: linear-gradient(45deg, var(--hot-pink), var(--cyan), var(--yellow), var(--lime), var(--purple));
+            background-size: 400% 400%;
+            animation: gradient-bg 10s ease infinite;
+            color: #000;
+            font-family: var(--font-meme);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient-bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Marquee Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: #000;
+            color: var(--yellow);
+            border-bottom: 5px solid var(--lime);
+            z-index: 1000;
+            padding: 1rem;
+            font-family: var(--font-impact);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .marquee-inner {
+            display: flex; gap: 4rem;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .marquee-inner a {
+            color: var(--cyan); text-decoration: none;
+        }
+        .marquee-inner a:hover {
+            color: var(--hot-pink); text-shadow: 2px 2px 0px #fff;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        main { max-width: 1200px; margin: 80px auto 0; padding: 2rem; }
+
+        /* Brutalist Layouts & Floating Effects */
+        section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4rem;
+            background: #fff;
+            border: 8px solid #000;
+            box-shadow: 15px 15px 0px #000;
+            padding: 3rem;
+            position: relative;
+            transform: rotate(-1deg);
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        section:nth-child(even) {
+            transform: rotate(1.5deg);
+            background: var(--yellow);
+        }
+
+        section:hover {
+            transform: scale(1.02) rotate(0deg);
+            box-shadow: 25px 25px 0px var(--purple);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Glitchy Hero Typography */
+        .hero-title {
+            font-family: var(--font-impact);
+            font-size: clamp(3rem, 8vw, 6rem);
+            text-transform: uppercase;
+            color: var(--hot-pink);
+            text-shadow: 4px 4px 0px var(--cyan), -4px -4px 0px var(--yellow);
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            100% { transform: translate(-1px, -2px) rotate(-1deg); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            display: inline-block;
+            transform: rotate(-2deg);
+        }
+
+        /* The Neon Toy Terminal */
+        .terminal-container {
+            background: var(--purple);
+            border: 5px solid #000;
+            box-shadow: 10px 10px 0px var(--cyan);
+            font-family: 'Courier New', monospace;
+            height: 350px;
+            display: flex; flex-direction: column;
+        }
+        .terminal-header {
+            background: var(--hot-pink);
+            border-bottom: 5px solid #000;
+            padding: 1rem; font-weight: bold; font-size: 1.2rem;
+            color: #000; text-transform: uppercase;
+        }
+        .terminal-body {
+            padding: 1rem; flex-grow: 1; overflow-y: auto;
+            background: #000; color: var(--lime); font-weight: bold;
+            font-size: 1.1rem; text-shadow: 0 0 5px var(--lime);
+        }
+        .terminal-input-line {
+            display: flex; padding: 1rem; background: #000;
+        }
+        .terminal-prompt { color: var(--hot-pink); margin-right: 10px; }
+        #terminalInput {
+            background: transparent; border: none; outline: none;
+            color: var(--cyan); font-family: inherit; font-size: 1.2rem;
+            width: 100%; font-weight: bold;
+        }
+
+        /* Meme Images */
+        .meme-img {
+            width: 100%;
+            border: 5px solid #000;
+            box-shadow: -10px 10px 0px var(--hot-pink);
+            transition: transform 0.5s;
+        }
+        .meme-img:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        /* Social Media Buttons */
+        .social-grid {
+            display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+        }
+        .social-btn {
+            background: var(--lime);
+            color: #000;
+            border: 5px solid #000;
+            padding: 1rem 2rem;
+            font-family: var(--font-impact);
+            font-size: 2rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 8px 8px 0px #000;
+            transition: all 0.1s;
+        }
+        .social-btn:active {
+            transform: translate(8px, 8px); box-shadow: 0px 0px 0px #000;
+        }
+        .social-btn:nth-child(1) { background: var(--cyan); }
+        .social-btn:nth-child(2) { background: var(--hot-pink); }
+        .social-btn:nth-child(3) { background: var(--yellow); }
+
+        .spin-effect {
+            animation: spin 5s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Custom Lists */
+        .brutalist-list {
+            list-style: none; font-size: 1.2rem; font-weight: bold; line-height: 1.8;
+            background: #fff; color: #000; border: 4px solid #000; padding: 1.5rem;
+            box-shadow: 6px 6px 0px #000; margin-top: 1.5rem;
+        }
+        .brutalist-list li {
+            border-bottom: 2px dashed #ccc; padding: 0.5rem 0;
+        }
+        .brutalist-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="marquee-inner">
+            <span>🔥 WELCOME TO THE DANGER ZONE 🔥</span>
+            <a href="#chess">♟️ CHESS</a>
+            <a href="#programming">💻 CODING</a>
+            <a href="#basketball">🏀 HOOPS</a>
+            <a href="#reading">📚 BOOKS</a>
+            <a href="#maths">🔢 MATH</a>
+            <a href="#playlist">🎵 PLAYLIST</a>
+            <a href="#quotes">👁️ QUOTES</a>
+            <a href="#socials">📱 SOCIALS</a>
+            <span>🚀 BUCKLE UP! 🚀</span>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" style="background: var(--cyan);">
+            <div class="content-grid">
+                <div>
+                    <h1 class="hero-title">AAKARSHAN<br>SUBEDI</h1>
+                    <p class="hero-subtitle">100% RAW NEPALESE POWER.</p>
+                    <p style="margin-top: 1rem; font-size: 1.2rem; font-weight: bold;">
+                        16-year-old 11th grader from Aroma college machine learning enthusiast from Bharatpur. I build things, break things, and occasionally know what I'm doing. 
+                    </p>
+                </div>
+                <div class="terminal-container">
+                    <div class="terminal-header">HACKERMAN_TERMINAL.EXE</div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div>SYSTEM ONLINE. TYPE <span style="color: var(--yellow);">help</span> TO INITIATE CHAOS.</div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">root@aakarshan:~#</span>
+                        <input type="text" id="terminalInput" autocomplete="off" autofocus>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBY 1: CHESS -->
+        <section id="chess" style="background: var(--hot-pink);">
+            <div class="content-grid">
+                <div>
+                    <h2 class="hero-title" style="color: var(--yellow); text-shadow: 4px 4px 0px #000;">CHESS</h2>
+                    <p style="font-size: 1.5rem; font-weight: bold; background: #fff; padding: 1rem; border: 3px solid #000;">
+                        I see patterns in my sleep. Calculating variations until my brain melts. Blundering my Queen on move 12 but playing it off like a tactical sacrifice.
+                    </p>
+                </div>
+                <img class="meme-img" src="https://media.giphy.com/media/l41YtZOb9EUABnuqA/giphy.gif" alt="Math Lady Meme">
+            </div>
+        </section>
+
+        <!-- HOBBY 2: PROGRAMMING -->
+        <section id="programming" style="background: var(--lime);">
+            <div class="content-grid">
+                <img class="meme-img" src="https://media.giphy.com/media/YQitE4YNQNahy/giphy.gif" alt="Hackerman Meme">
+                <div>
+                    <h2 class="hero-title" style="color: var(--purple); text-shadow: 4px 4px 0px #000;">CODING</h2>
+                    <p style="font-size: 1.5rem; font-weight: bold; background: #fff; padding: 1rem; border: 3px solid #000;">
+                        Writing 10 lines of code, getting 50 errors, copying from Stack Overflow, and praying to the tech gods. Full-stack Web Architecture & ML is my playground.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBY 3: BASKETBALL -->
+        <section id="basketball" style="background: var(--yellow);">
+            <div class="content-grid">
+                <div>
+                    <h2 class="hero-title" style="color: var(--hot-pink); text-shadow: 4px 4px 0px #000;">BASKETBALL</h2>
+                    <p style="font-size: 1.5rem; font-weight: bold; background: #fff; padding: 1rem; border: 3px solid #000;">
+                        The only place where physics and style meet. Breaking ankles (mostly my own) and pretending I have a 40-inch vertical. 
+                    </p>
+                </div>
+                <img class="meme-img" src="https://media.giphy.com/media/3o7aTnQqhCpiwjJvLa/giphy.gif" alt="Shaq Shimmy Meme">
+            </div>
+        </section>
+
+        <!-- HOBBY 4: READING -->
+        <section id="reading" style="background: var(--cyan);">
+            <div class="content-grid">
+                <img class="meme-img" src="https://media.giphy.com/media/11KzOet1ElBDz2/giphy.gif" alt="Spongebob Reading Meme">
+                <div>
+                    <h2 class="hero-title" style="color: #fff; text-shadow: 4px 4px 0px #000;">READING</h2>
+                    <p style="font-size: 1.2rem; font-weight: bold; background: var(--purple); color: #fff; padding: 1rem; border: 3px solid #000;">
+                        Absorbing classical philosophy and literature so I can overthink life on a highly academic level.
+                    </p>
+                    <ul class="brutalist-list">
+                        <li>📖 The Metamorphosis <span style="font-size:0.9rem; color:gray;">- Franz Kafka</span></li>
+                        <li>📖 The Trial <span style="font-size:0.9rem; color:gray;">- Franz Kafka</span></li>
+                        <li>📖 White Nights <span style="font-size:0.9rem; color:gray;">- Fyodor Dostoevsky</span></li>
+                        <li>📖 Animal Farm <span style="font-size:0.9rem; color:gray;">- George Orwell</span></li>
+                        <li>📖 How to Become Supernatural <span style="font-size:0.9rem; color:gray;">- Dr. Joe Dispenza</span></li>
+                        <li>📖 China Harayeko Manxey <span style="font-size:0.9rem; color:gray;">- Hari Bansha Acharya</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBY 5: MATHS -->
+        <section id="maths" style="background: var(--purple);">
+            <div class="content-grid">
+                <div>
+                    <h2 class="hero-title" style="color: var(--lime); text-shadow: 4px 4px 0px #000;">MATHS</h2>
+                    <p style="font-size: 1.5rem; font-weight: bold; background: #fff; padding: 1rem; border: 3px solid #000;">
+                        Wrestling with Olympiad problems and modular arithmetic until the numbers start speaking back to me. The universe is just math, bro.
+                    </p>
+                </div>
+                <img class="meme-img" src="https://media.giphy.com/media/ne3xrYlWtQFtC/giphy.gif" alt="Math calculations meme">
+            </div>
+        </section>
+
+        <!-- HOBBY 6: PLAYLIST -->
+        <section id="playlist" style="background: var(--lime);">
+            <div class="content-grid">
+                <img class="meme-img" src="https://media.giphy.com/media/l41YkxvU8c7J7Bba0/giphy.gif" alt="Headphones Meme">
+                <div>
+                    <h2 class="hero-title" style="color: var(--purple); text-shadow: 4px 4px 0px #000;">PLAYLIST</h2>
+                    <p style="font-size: 1.2rem; font-weight: bold; background: #000; color: #fff; padding: 1rem; border: 3px solid #000;">
+                        The sonic vibration frequency keeping my terminal instances running smoothly late at night.
+                    </p>
+                    <ul class="brutalist-list">
+                        <li>🎵 Estranged</li>
+                        <li>🎵 Many Men</li>
+                        <li>🎵 Blowin' in the Wind</li>
+                        <li>🎵 Mr. Tambourine Man</li>
+                        <li>🎵 All Eyez on Me</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBY 7: QUOTES -->
+        <section id="quotes" style="background: #000; color: #fff; border: 8px solid var(--hot-pink); box-shadow: 15px 15px 0px var(--cyan);">
+            <div style="text-align: center; width: 100%;">
+                <h2 class="hero-title" style="color: var(--lime); text-shadow: 4px 4px 0px #fff; margin-bottom: 2rem;">
+                    CORE DICTUM
+                </h2>
+                <div style="border: 5px dashed var(--yellow); padding: 3rem; margin: 0 auto; transform: rotate(1deg); background: rgba(255,255,255,0.05);">
+                    <p style="font-family: var(--font-impact); font-size: clamp(2rem, 5vw, 4rem); color: var(--hot-pink); text-shadow: 3px 3px 0px #fff; letter-spacing: 2px; line-height: 1.2;">
+                        "MAY LORD HAVE MERCY UPON MY ENEMIES."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIALS SECTION -->
+     <!-- SOCIALS SECTION -->
+<section id="socials" style="background: #fff; text-align: center; display: block;">
+    <h2 class="hero-title" style="color: #000; text-shadow: 4px 4px 0px var(--cyan); margin-bottom: 2rem;">STALK ME <span class="spin-effect" style="display:inline-block;">👀</span></h2>
+    <div class="social-grid">
+        <a href="https://github.com/Aakaaqwrry111" class="social-btn" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="https://instagram.com/aakarshan.subedi" class="social-btn" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        <a href="https://np.linkedin.com/in/aakarshan-subedi-0366282a2" class="social-btn" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+    </div>
+</section>
+    </main>
+
+    <script>
+        // Terminal Logic - Now with more screaming
+        const terminalInput = document.getElementById('terminalInput');
+        const terminalBody = document.getElementById('terminalBody');
+
+        const commands = {
+            help: "AVAILABLE COMMANDS: [chess, programming, basketball, reading, maths, playlist, quotes, clear, party]",
+            chess: "> BIG BRAIN MOVES ONLY. SCROLLING TO CHESS...",
+            programming: "> HACKING THE MAINFRAME... SCROLLING TO CODING...",
+            basketball: "> BALL IS LIFE. SCROLLING TO BASKETBALL...",
+            reading: "> INTELLECTUAL MODE ENGAGED. SCROLLING TO BOOKS...",
+            maths: "> CALCULATING... 404 ERROR. SCROLLING TO MATHS...",
+            playlist: "> INITIATING AUDIO OVERRIDE. SCROLLING TO PLAYLIST...",
+            quotes: "> ACCESSING CORE PHILOSOPHY. SCROLLING TO QUOTES...",
+            party: "> 🎉🎉🎉 INITIATING PARTY PROTOCOL 🎉🎉🎉"
+        };
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const rawInput = terminalInput.value;
+                const cmd = rawInput.trim().toLowerCase();
+                if (!cmd) return;
+
+                terminalBody.innerHTML += `<div><span class="terminal-prompt">root@aakarshan:~#</span> ${rawInput}</div>`;
+
+                if (cmd === 'clear') {
+                    terminalBody.innerHTML = '';
+                } else if (cmd === 'party') {
+                    terminalBody.innerHTML += `<div style="color: var(--yellow);">> 🎉🎉🎉 INITIATING PARTY PROTOCOL 🎉🎉🎉</div>`;
+                    document.body.style.animationDuration = "0.5s"; // SPEED UP THE BACKGROUND
+                } else if (commands[cmd]) {
+                    terminalBody.innerHTML += `<div style="color: var(--yellow);">${commands[cmd]}</div>`;
+                    const targetSection = document.getElementById(cmd);
+                    if (targetSection) {
+                        setTimeout(() => targetSection.scrollIntoView({ behavior: 'smooth' }), 500);
+                    }
+                } else {
+                    terminalBody.innerHTML += `<div style="color: red;">> FATAL ERROR: UNKNOWN COMMAND. YOU BROKE IT.</div>`;
+                }
+
+                terminalInput.value = '';
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
